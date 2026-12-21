@@ -335,7 +335,16 @@ class Server<
         ? Number.parseInt(process.env.RSPACK_DEV_SERVER_PORT_RETRY, 10)
         : 3;
 
-    return pRetry(() => getPort(basePort, host), {
+    // Ports the search skips even when they are free, e.g. ports another local
+    // service binds later. A comma-separated list: `8081,8082`.
+    const excludedPorts = new Set(
+      (process.env.RSPACK_DEV_SERVER_EXCLUDED_PORTS ?? '')
+        .split(',')
+        .map((value) => Number.parseInt(value, 10))
+        .filter((value) => Number.isInteger(value)),
+    );
+
+    return pRetry(() => getPort(basePort, host, excludedPorts), {
       retries: defaultPortRetry,
     });
   }
