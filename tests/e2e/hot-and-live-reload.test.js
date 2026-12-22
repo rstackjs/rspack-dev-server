@@ -7,8 +7,6 @@ const HTMLGeneratorPlugin = require('../helpers/html-generator-plugin');
 const reloadConfig = require('../fixtures/reload-config/rspack.config');
 const runBrowser = require('../helpers/run-browser');
 const port = require('../helpers/ports-map')['hot-and-live-reload'];
-const config = require('../fixtures/client-config/rspack.config');
-const multiCompilerConfig = require('../fixtures/multi-compiler-one-configuration/rspack.config');
 require('../helpers/normalize');
 
 const cssFilePath = path.resolve(
