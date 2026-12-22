@@ -51,7 +51,7 @@
     "connect-next": "^5.0.0",
     "cross-env": "^10.1.0",
     "express": "^5.3.0",
-    "hono": "^4.13.23",
+    "hono": "^5.0.4",
     "http-compression": "^1.2.0",
     "http-proxy": "^1.18.1",
     "http-proxy-middleware": "4.2.2",
