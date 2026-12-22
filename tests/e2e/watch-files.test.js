@@ -257,7 +257,7 @@ describe('watchFiles option', () => {
     beforeEach(async () => {
       try {
         fs.unlinkSync(nonExistFile);
-      } catch (error) {
+      } catch {
         // ignore
       }
 

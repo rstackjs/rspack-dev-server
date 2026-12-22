@@ -242,7 +242,7 @@ describe('API', () => {
 
       await server.start();
 
-      const secondPage = await runBrowser.runPage(browser);
+      await runBrowser.runPage(browser);
 
       try {
         // const secondPageErrors = [];
@@ -695,9 +695,6 @@ describe('API', () => {
           },
         },
         webSocketServer: 'ws',
-      };
-      const headers = {
-        origin: 'https://test.host',
       };
 
       const compiler = rspack(config);

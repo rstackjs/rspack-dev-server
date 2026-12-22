@@ -1768,10 +1768,6 @@ describe('allowed hosts', () => {
         },
       };
 
-      const headers = {
-        host: 'test.host',
-      };
-
       server = new Server(options, compiler);
 
       await server.start();

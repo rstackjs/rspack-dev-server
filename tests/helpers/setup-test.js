@@ -4,7 +4,7 @@ const Module = require('node:module');
 
 try {
   process.binding('http_parser');
-} catch (_) {
+} catch {
   const httpCommon = require('node:_http_common');
   const originalBinding = process.binding;
 
