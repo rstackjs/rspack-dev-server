@@ -60,7 +60,7 @@
     "open": "^11.0.4",
     "p-retry": "^9.0.0",
     "prettier": "3.10.3",
-    "puppeteer": "^24.43.1",
+    "puppeteer": "^26.3.0",
     "react-refresh": "0.19.0",
     "require-from-string": "^2.0.2",
     "rstack": "^0.10.2",
