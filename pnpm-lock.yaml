@@ -191,7 +191,7 @@ importers:
     devDependencies:
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.23)
+        version: 2.1.11(hono@5.0.4)
       '@microsoft/api-extractor':
         specifier: ^7.60.2
         version: 7.60.2(@types/node@26.6.12)
@@ -235,8 +235,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0(supports-color@8.1.1)
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^5.0.4
+        version: 5.0.4
       http-compression:
         specifier: ^1.2.0
         version: 1.2.0
@@ -1704,9 +1704,9 @@ packages:
     resolution: {integrity: sha512-0hJU9SCPvmMzIBdZFqNPXWa6dqh7WdH0cII9y+CyS8rG3nL48Bclra9HmKhVVUHyPWNH5Y7xDwAB7bfgSjkUMQ==}
     engines: {node: '>= 0.4'}
 
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.4:
+    resolution: {integrity: sha512-W/f29eDpgufXaNC7fciTRv5kWzK8clsJ5a6iK2qqqFA/z+t+Px7XkzV57TTwwOPLZEi2eCzYBEePyJ/vHQQ4nQ==}
+    engines: {node: '>=22.12.0'}
 
   http-compression@1.2.0:
     resolution: {integrity: sha512-7sGvBLNURrP8fARs0LJI077Q0bKG4/kvAna5zUGZi69+65WjmbKTjG1Mq6a5NayW90wIpnXWhz5fYqyHJl+b7w==}
@@ -2330,9 +2330,9 @@ snapshots:
 
   '@epic-web/invariant@1.0.0': {}
 
-  '@hono/node-server@2.1.11(hono@4.13.23)':
+  '@hono/node-server@2.1.11(hono@5.0.4)':
     dependencies:
-      hono: 4.13.23
+      hono: 5.0.4
 
   '@microsoft/api-extractor-model@7.33.17(@types/node@26.6.12)':
     dependencies:
@@ -3528,7 +3528,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@4.13.23: {}
+  hono@5.0.4: {}
 
   http-compression@1.2.0: {}
 
