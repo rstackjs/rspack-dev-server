@@ -99,6 +99,7 @@ const getAvailablePort = async (
 export async function getPort(
   basePort: number,
   host?: string,
+  excludedPorts: ReadonlySet<number> = new Set(),
 ): Promise<number> {
   if (basePort < minPort || basePort > maxPort) {
     throw new Error(`Port number must lie between ${minPort} and ${maxPort}`);
@@ -117,6 +118,11 @@ export async function getPort(
         localhosts;
   const portUnavailableErrors = new Set(['EADDRINUSE', 'EACCES']);
   while (port <= maxPort) {
+    if (excludedPorts.has(port)) {
+      port += 1;
+      continue;
+    }
+
     try {
       const availablePort = await getAvailablePort(port, hosts);
       return availablePort;

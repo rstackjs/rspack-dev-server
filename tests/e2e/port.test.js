@@ -1,8 +1,11 @@
+const net = require('node:net');
 const { rspack } = require('@rspack/core');
 const { RspackDevServer: Server } = require('@rspack/dev-server');
 const config = require('../fixtures/client-config/rspack.config');
 const runBrowser = require('../helpers/run-browser');
-const port = require('../helpers/ports-map').port;
+const portsMap = require('../helpers/ports-map');
+
+const { port } = portsMap;
 
 describe('port', () => {
   const ports = [
@@ -104,4 +107,46 @@ describe('port', () => {
       }
     });
   }
+});
+
+describe('RSPACK_DEV_SERVER_EXCLUDED_PORTS', () => {
+  const [busyPort, excludedPort, freePort] = portsMap['excluded-ports'];
+
+  afterEach(() => {
+    delete process.env.RSPACK_DEV_SERVER_BASE_PORT;
+    delete process.env.RSPACK_DEV_SERVER_EXCLUDED_PORTS;
+  });
+
+  it('should skip excluded ports when using "auto" port', async () => {
+    const blocker = net.createServer();
+    await new Promise((resolve) => blocker.listen(busyPort, resolve));
+
+    process.env.RSPACK_DEV_SERVER_BASE_PORT = busyPort;
+    process.env.RSPACK_DEV_SERVER_EXCLUDED_PORTS = `1, ${excludedPort}`;
+
+    const server = new Server({ port: 'auto' }, rspack(config));
+
+    try {
+      await server.start();
+
+      expect(server.server.address().port).toBe(freePort);
+    } finally {
+      await server.stop();
+      await new Promise((resolve) => blocker.close(resolve));
+    }
+  });
+
+  it('should not apply excluded ports to a specified port', async () => {
+    process.env.RSPACK_DEV_SERVER_EXCLUDED_PORTS = `${excludedPort}`;
+
+    const server = new Server({ port: excludedPort }, rspack(config));
+
+    try {
+      await server.start();
+
+      expect(server.server.address().port).toBe(excludedPort);
+    } finally {
+      await server.stop();
+    }
+  });
 });
