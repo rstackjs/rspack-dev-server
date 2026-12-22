@@ -58,7 +58,7 @@
     "ipaddr.js": "^2.5.0",
     "launch-editor": "^2.14.2",
     "open": "^11.0.4",
-    "p-retry": "^7.1.1",
+    "p-retry": "^9.0.0",
     "prettier": "3.10.1",
     "puppeteer": "^24.43.1",
     "react-refresh": "0.19.0",
