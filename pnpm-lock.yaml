@@ -231,6 +231,9 @@ importers:
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
+      exports-from-string:
+        specifier: ^1.0.0
+        version: 1.0.0
       express:
         specifier: ^5.3.0
         version: 5.3.0(supports-color@8.1.1)
@@ -267,9 +270,6 @@ importers:
       react-refresh:
         specifier: 0.19.0
         version: 0.19.0
-      require-from-string:
-        specifier: ^2.0.2
-        version: 2.0.2
       rstack:
         specifier: ^0.10.2
         version: 0.10.2(@microsoft/api-extractor@7.61.2(@types/node@26.6.12))(@module-federation/runtime-tools@2.9.7)(typescript@7.1.2)
@@ -1625,6 +1625,10 @@ packages:
   exit-hook@4.0.0:
     resolution: {integrity: sha512-Fqs7ChZm72y40wKjOFXBKg7nJZvQJmewP5/7LtePDdnah/+FH9Hp5sgMujSCMPXlxOAW2//1jrW9pnsY7o20vQ==}
     engines: {node: '>=18'}
+
+  exports-from-string@1.0.0:
+    resolution: {integrity: sha512-A1+Za9dN4IqZoYRRGEDvelLtFelMIUdyziddQ6YkACvmKaDyMHrBwqYHVhUf6Bz9GSXq7rH4vbwe/ta1AioZgw==}
+    engines: {node: '>=18.0.0'}
 
   express@5.3.0:
     resolution: {integrity: sha512-qCqy1xSoaugxOD4IVHb1ZWdkvCF2W3aE2okKouWj8VwJ+ztskSiXoBnCSJqfKT+cVPJhuJqe9YLbY425+Zh00g==}
@@ -3412,6 +3416,8 @@ snapshots:
       - bare-abort-controller
 
   exit-hook@4.0.0: {}
+
+  exports-from-string@1.0.0: {}
 
   express@5.3.0(supports-color@8.1.1):
     dependencies:

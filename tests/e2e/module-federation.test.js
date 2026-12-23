@@ -1,4 +1,4 @@
-const requireFromString = require('require-from-string');
+const requireFromString = require('exports-from-string');
 const { rspack } = require('@rspack/core');
 const { RspackDevServer: Server } = require('@rspack/dev-server');
 const simpleConfig = require('../fixtures/module-federation-config/rspack.config');

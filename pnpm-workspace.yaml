@@ -19,6 +19,7 @@ minimumReleaseAgeExclude:
   - rstack
   - typescript
   - '@rspack-canary/*'
+  - exports-from-string@1.0.0
 
 permissions:
   rstack:
