@@ -156,6 +156,40 @@ describe('web socket communication', () => {
     });
   }
 
+  it('should send the last completed hash to clients connecting during a rebuild', async () => {
+    const compiler = rspack(config);
+    const server = new Server({ port }, compiler);
+    await server.start();
+
+    try {
+      const stats = await new Promise((resolve) =>
+        server.middleware.waitUntilValid(resolve),
+      );
+      const firstHash = stats.hash;
+      let receivedHash;
+
+      compiler.hooks.emit.tapPromise('ConnectDuringRebuild', async () => {
+        const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`, {
+          origin: `http://127.0.0.1:${port}`,
+        });
+        receivedHash = await new Promise((resolve, reject) => {
+          ws.on('error', reject);
+          ws.on('message', (data) => {
+            const message = JSON.parse(data);
+            if (message.type === 'hash') resolve(message.data);
+          });
+        });
+        ws.close();
+      });
+
+      server.invalidate();
+      await new Promise((resolve) => server.middleware.waitUntilValid(resolve));
+      expect(receivedHash).toBe(firstHash);
+    } finally {
+      await server.stop();
+    }
+  });
+
   it(`should work and do heartbeat using ("ws" web socket server)`, async () => {
     WebsocketServer.heartbeatInterval = 100;
 
