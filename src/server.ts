@@ -195,6 +195,7 @@ class Server<
   server: S | undefined;
   app: A | undefined;
   stats: Stats | MultiStats | undefined;
+  #lastStatsJson: StatsCompilation | undefined;
 
   constructor(options: DevServer, compiler: Compiler | MultiCompiler) {
     this.compiler = compiler;
@@ -1500,10 +1501,16 @@ class Server<
     this.compiler.hooks.done.tap(
       'rspack-dev-server',
       (stats: Stats | MultiStats): void => {
-        if (this.webSocketServer) {
-          this.#sendStats(this.webSocketServer.clients, this.#getStats(stats));
-        }
         this.stats = stats;
+        if (!this.options.webSocketServer) {
+          return;
+        }
+
+        // A retained Stats object can become stale as soon as a rebuild starts.
+        this.#lastStatsJson = this.#getStats(stats);
+        if (this.webSocketServer) {
+          this.#sendStats(this.webSocketServer.clients, this.#lastStatsJson);
+        }
       },
     );
   }
@@ -2108,11 +2115,11 @@ class Server<
           );
         }
 
-        if (!this.stats) {
+        if (!this.#lastStatsJson) {
           return;
         }
 
-        this.#sendStats([client], this.#getStats(this.stats), true);
+        this.#sendStats([client], this.#lastStatsJson, true);
       },
     );
   }
